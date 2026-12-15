@@ -1,0 +1,13 @@
+{
+  "name": "mitanshu-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node --check build.mjs && node --check public/site.js && node --check serve.mjs && node check.mjs",
+    "preview": "node serve.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

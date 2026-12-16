@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Portfolio admin</title>
+  <%= csrf_meta_tags %>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <header><a href="<%= admin_path %>">Portfolio admin</a>
+    <% if session[:owner_fingerprint] %>
+      <%= button_to "Sign out", session_path, method: :delete %>
+    <% end %>
+  </header>
+  <main>
+    <% if flash[:notice] %><p role="status"><%= flash[:notice] %></p><% end %>
+    <% if @error %><p role="alert"><%= @error %></p><% end %>
+    <%= yield %>
+  </main>
+</body>
+</html>

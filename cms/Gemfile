@@ -1,0 +1,10 @@
+source 'https://rubygems.org'
+ruby '>= 3.3.0'
+gem 'railties', '~> 8.1.0'
+gem 'activerecord', '~> 8.1.0'
+gem 'actionpack', '~> 8.1.0'
+gem 'puma', '~> 7.0'
+gem 'bcrypt', '~> 3.1'
+gem 'json_schemer', '~> 2.4'
+gem 'sqlite3', '~> 2.0', group: [:development, :test]
+gem 'pg', '~> 1.5', group: :production

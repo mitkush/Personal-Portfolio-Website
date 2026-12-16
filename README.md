@@ -33,6 +33,5 @@ Netlify uses `netlify.toml`; other static hosts should run `npm --prefix site ci
 
 GitHub Actions builds and checks all internal links, asset references, fragment targets, page landmarks and descriptions, and retains a downloadable site artifact. Never put credentials, private client material or raw source resumes in this repository. The current résumé PDF is intentionally excluded at the owner’s request. The original 2022 résumé already tracked in this repository is left untouched and is not linked from the new site.
 
-## Admin work
-
-The public site can be hosted independently of the future CMS. The next increment adds authenticated content editing and an explicit draft/publish boundary. The frontend in this PR does not claim to have working admin authentication or persistent dashboard saves.
+## Admin
+The Rails dashboard manages work stories, contact details and additional work. See [the CMS setup](cms/README.md) to run it and build the public site with a published snapshot.

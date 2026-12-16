@@ -62,16 +62,22 @@ document.querySelectorAll("[data-filter]").forEach((button) =>
   }),
 );
 const copy = document.querySelector("#copy-email");
-if (copy)
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(copy.dataset.email);
-      document.querySelector("#copy-status").textContent =
-        "Email address copied.";
+if (copy) {
+  const status = document.querySelector("#copy-status");
+  const showCopyFallback = () => {
+    status.textContent = "Select the email address to copy it, or click it to open your email app.";
+  };
+
+  copy.addEventListener("click", () => {
+    if (!navigator.clipboard) {
+      showCopyFallback();
+      return;
+    }
+
+    navigator.clipboard.writeText(copy.dataset.email).then(() => {
+      status.textContent = "Email address copied.";
       copy.textContent = "Copied";
       setTimeout(() => (copy.textContent = "Copy email"), 2500);
-    } catch {
-      document.querySelector("#copy-status").textContent =
-        "Please select and copy the email address above, or click it to open your email app.";
-    }
+    }, showCopyFallback);
   });
+}

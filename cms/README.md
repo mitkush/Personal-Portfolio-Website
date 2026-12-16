@@ -30,4 +30,12 @@ Use an HTTPS URL when fetching a snapshot from a hosted CMS. The website can bui
 
 The CMS needs a Ruby service and a persistent PostgreSQL database. Keep `cms/`, `shared/` and `site/content.json` in the deployment checkout. Set `RAILS_ENV=production`, `DATABASE_URL`, `SECRET_KEY_BASE` and `ADMIN_PASSWORD_DIGEST` as environment variables. From `cms/`, install the bundle, run `bin/rails db:prepare` on release, then start `bundle exec puma -p "$PORT"`. The platform must serve HTTPS. Use `TRUST_TLS_PROXY=1` only behind a trusted TLS termination proxy that prevents direct access to Puma. The database seed is idempotent and preserves existing edits. Run one CMS instance while sign-in throttling uses its in-memory cache.
 
-This first increment leaves media and fixed page copy in the source repository. Production provisioning, custom domain setup and an automatic rebuild trigger are separate deployment steps.
+## Connect the public site to publishing
+
+1. Deploy the CMS first. Verify `/admin` and confirm `/api/portfolio` returns the seeded published data over HTTPS.
+2. In Netlify, link the portfolio repository and select `main` as the production branch. Keep the base directory at the repository root. The checked-in `netlify.toml` supplies the build command and output directory.
+3. Set `PORTFOLIO_CONTENT_URL` in the Netlify build environment for production only, for example `https://your-cms.example.com/api/portfolio`. Start a production build to verify the CMS connection before enabling the hook. If the source is unavailable or invalid, the build fails.
+4. Create a Netlify build hook for `main` and set its exact URL as the CMS runtime secret `NETLIFY_BUILD_HOOK_URL`. Treat the hook URL like a password.
+5. Publish one small update and verify the finished deploy at the public URL. The CMS reports when Netlify accepts the request. If the request fails, the snapshot stays published. Check Netlify before using **Rebuild public site** to retry.
+
+Media and fixed page copy still live in the source repository. The CMS host and database need to be provisioned separately.

@@ -1,0 +1,15 @@
+[build]
+  command = "npm --prefix site ci --omit=dev && npm --prefix site run build && npm --prefix site run check"
+  publish = "site/dist"
+[build.environment]
+  NODE_VERSION = "22"
+[[redirects]]
+  from = "/work/shriffle-erp/*"
+  to = "/work/hrms-erp/"
+  status = 301
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

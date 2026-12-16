@@ -1,0 +1,22 @@
+name: Portfolio
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix site ci --omit=dev
+      - run: npm --prefix site run build
+      - run: npm --prefix site run check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-static-site
+          path: site/dist

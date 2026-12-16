@@ -1,0 +1,523 @@
+{
+  "name": "Mitanshu Kushwah",
+  "email": "mitanshukushwah@gmail.com",
+  "github": "https://github.com/mitkush",
+  "linkedin": "https://www.linkedin.com/in/mitanshu-kushwah/",
+  "projects": [
+    {
+      "slug": "hrms-erp",
+      "title": "HRMS ERP",
+      "category": "Business systems",
+      "kind": "production",
+      "role": "Lead developer",
+      "headline": "HR, payroll and finance. Connected.",
+      "summary": "A unified HRMS and ERP platform for employee self-service, attendance, payroll and finance operations.",
+      "stack": [
+        "Ruby on Rails",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "ActiveAdmin",
+        "HighCharts",
+        "RSpec"
+      ],
+      "context": "HR, payroll and finance depend on the same employee and attendance records. HRMS ERP connects employee self-service with administrative workflows, so attendance, invoices, assets and payroll can be managed through shared data and role-based access. The work included migrating existing records while supporting day-to-day operations.",
+      "ownership": "I led development across PostgreSQL data modelling, Rails APIs, admin screens and the React/TypeScript employee portal. My contribution covered migration, attendance rules, document generation, finance workflows and query improvements, taking business requirements through to working features.",
+      "details": [
+        [
+          "Attendance reconciliation and workday rules",
+          "I reconciled biometric and web punches, handling duplicate events, unmatched punches and company-specific workday rules. This connected raw attendance records with the information needed by the payroll workflow."
+        ],
+        [
+          "Data migration and historical asset records",
+          "I migrated existing organisational data and built spreadsheet imports for asset management. The import work preserved historical employee allocations, so earlier assignments remained part of the record."
+        ],
+        [
+          "Invoices and document generation",
+          "I built invoice workflows with linked business records, dependent address and tax fields, customisable templates and document output. I also worked on payroll PDF generation."
+        ],
+        [
+          "Employee self-service and permissions",
+          "I integrated and extended the React employee portal, helpdesk conversations and administrative screens. Role-based permissions controlled access across employee and administrative responsibilities."
+        ],
+        [
+          "Finance reporting and database performance",
+          "I developed income and expense tracking and interactive finance dashboards. I improved slow queries through PostgreSQL schema and index changes."
+        ]
+      ],
+      "outcome": "The resulting production platform brings employee self-service, attendance reconciliation, assets, payroll documents and finance reporting into connected workflows. My work spanned the data, APIs and interfaces behind those capabilities.",
+      "link": null,
+      "linkLabel": null,
+      "highlights": [
+        "Biometric and web attendance reconciliation",
+        "Employee portal, payroll and finance workflows"
+      ]
+    },
+    {
+      "slug": "jobweaver",
+      "title": "JobWeaver",
+      "category": "Applied AI",
+      "kind": "ai",
+      "role": "Creator & product owner",
+      "headline": "A more considered job-search workflow.",
+      "summary": "Job discovery, application tracking and document generation grounded in a reviewed collection of personal facts.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "PostgreSQL / pgvector",
+        "Docker",
+        "Oracle Cloud"
+      ],
+      "context": "Job searching involves gathering listings, comparing opportunities, tailoring documents and tracking applications. JobWeaver brings these stages together. A central design concern was keeping generated resumes and cover letters grounded in the applicant’s reviewed experience.",
+      "ownership": "As creator and product owner, I owned requirements, architecture, AI-assisted implementation, code review and deployment. I worked across source adapters, the FastAPI backend, React/TypeScript interface, document workflow and cloud setup.",
+      "details": [
+        [
+          "A shared job store with personal feeds",
+          "I designed a shared job store with per-user feeds, source adapters and scheduled fetching. Duplicate grouping, fallback behaviour and visible provider budgets support the discovery workflow."
+        ],
+        [
+          "Reviewed facts before document generation",
+          "Uploaded documents feed a Fact Bank that the user can review. Resume and cover-letter generation references those facts, with checks for unsupported skills and fabricated metrics."
+        ],
+        [
+          "Editing without losing previous versions",
+          "I added draft editing, chat refinement, immutable versions and resume diffs. These let users review changes to an application document before choosing the version to export."
+        ],
+        [
+          "From discovery to an application",
+          "The product combines skill-gap analysis and application tracking with PDF export and a Gmail draft handoff. The user retains control of the final send."
+        ],
+        [
+          "Deployment and maintenance",
+          "I deployed the containerised application on Oracle Cloud with Neon PostgreSQL, Caddy HTTPS and Google OAuth. I also documented setup and maintenance."
+        ]
+      ],
+      "outcome": "JobWeaver was built and deployed as an end-to-end job-search assistant, connecting discovery and review with grounded application documents. It demonstrates product ownership across the interface, backend, AI workflow and deployment.",
+      "link": "https://jobweaver.duckdns.org",
+      "linkLabel": "Visit JobWeaver",
+      "highlights": [
+        "Reviewed Fact Bank for application documents",
+        "Discovery, tracking, versioning and PDF export"
+      ]
+    },
+    {
+      "slug": "schema-reaper",
+      "title": "schema_reaper",
+      "category": "Open source",
+      "kind": "opensource",
+      "role": "Co-author & maintainer",
+      "headline": "Evidence before removing schema debt.",
+      "summary": "A Ruby gem that combines database evidence, static analysis and optional runtime signals to help investigate Rails schema debt.",
+      "stack": [
+        "Ruby",
+        "Rails / ActiveRecord",
+        "PostgreSQL",
+        "Prism AST",
+        "RSpec",
+        "GitHub Actions"
+      ],
+      "context": "Rails databases accumulate columns, tables and indexes whose purpose becomes unclear. A missing code reference alone is not enough to conclude that data is unused. schema_reaper combines different evidence sources and scores findings by confidence and severity, so developers can investigate before making a change.",
+      "ownership": "I co-authored and maintain the gem. My work includes detection confidence, production scan support, reporting, reliability fixes, regression specs, releases and documentation.",
+      "details": [
+        [
+          "Combining schema, code and production signals",
+          "The gem reads the live PostgreSQL schema and planner statistics, scans application code with Prism AST and can use optional runtime signals showing which columns are read in production. Findings include dead columns and tables, unused or duplicate indexes, missing foreign-key indexes and always-NULL or single-value columns."
+        ],
+        [
+          "Keeping database changes under review",
+          "The scanner does not modify the database. It reports evidence, confidence, severity and suggested fixes, including a two-step removal approach for developers to review."
+        ],
+        [
+          "Making scans usable in production",
+          "I planned and built production support with a Rails install generator, scheduled scans, email and webhook reports, and a token-protected manual scan endpoint. This integrates with existing job and scheduler infrastructure."
+        ],
+        [
+          "Correcting unsafe duplicate-index recommendations",
+          "I fixed recommendations to preserve uniqueness, exclude partial indexes and choose a deterministic surviving index. These changes address cases where apparently similar indexes do not provide the same guarantees."
+        ],
+        [
+          "Reliability and detection fixes",
+          "I fixed scan loss on Rails’ in-process async adapter and mailer load-order issues. I also improved detection around encryption-related columns, gem-owned tables and foreign-key indexes, with regression coverage."
+        ]
+      ],
+      "outcome": "A published, MIT-licensed Ruby gem with reporting and scheduled-scan support. Its recommendations give Rails teams evidence to review while leaving database changes under their control.",
+      "link": "https://github.com/aksshatt/schema_reaper",
+      "linkLabel": "Explore the repository",
+      "highlights": [
+        "Database, static analysis and runtime evidence",
+        "Scheduled scans, reports and conservative recommendations"
+      ]
+    },
+    {
+      "slug": "nowincluded",
+      "title": "NowIncluded",
+      "category": "Digital health & community",
+      "kind": "production",
+      "role": "Senior software developer",
+      "headline": "Community features that connect across web and mobile.",
+      "summary": "A digital health platform bringing together health challenges, messaging, scheduled calls, member training and notification campaigns.",
+      "stack": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "Hotwire / Stimulus",
+        "Action Cable",
+        "ActiveAdmin",
+        "RSpec",
+        "Google Cloud App Engine"
+      ],
+      "highlights": [
+        "Health challenge streaks and milestone scoring",
+        "Scheduled calls, notification campaigns and mobile APIs"
+      ],
+      "context": "NowIncluded connects community engagement with digital health experiences. Features span the member-facing website, administrative tools and APIs used by mobile clients. My work covered the behaviour connecting challenges, communication, training and authentication across these surfaces.",
+      "ownership": "As a senior software developer, I developed features across the Rails application, admin tools and mobile APIs. I worked through feature decisions with the product owner and wrote regression specs alongside changes, including scoring and call-handling behaviour.",
+      "details": [
+        [
+          "Health challenges and streaks",
+          "I built streak tracking and milestone bonus scoring, including recalculation logic and regression specs. The work covered how activity feeds into challenge progress and earned scores."
+        ],
+        [
+          "Real-time messaging and scheduled calls",
+          "I extended messaging, ad hoc calls and scheduled calls with mobile API support. This included rescheduling, reminders and participant-aware no-show handling, with feature decisions worked through alongside the product owner."
+        ],
+        [
+          "Notification campaigns",
+          "I built campaign dispatch and admin authoring with audience selection and personalised content. Scheduling accounted for local time and member preferences."
+        ],
+        [
+          "Training and knowledge checks",
+          "I added Inner Circle training workflows with video progress, configurable quizzes, knowledge checks and completion tracking. These connected learning activity to a member’s training progress."
+        ],
+        [
+          "Sign-in and platform support",
+          "I added Google and Apple sign-in and contributed moderation tools, PDHI eligibility and dashboard entry points. I also worked on progressive web app installation improvements."
+        ]
+      ],
+      "outcome": "Delivered features across member engagement, communication, training and administration, with supporting mobile APIs and regression tests. The work combined product decisions with implementation across several parts of a production Rails application.",
+      "workflow": [
+        [
+          "Engage",
+          "Challenges, streaks and milestone scores"
+        ],
+        [
+          "Connect",
+          "Messaging, calls and reminders"
+        ],
+        [
+          "Learn",
+          "Video progress, quizzes and completion"
+        ]
+      ],
+      "link": null,
+      "linkLabel": null
+    },
+    {
+      "slug": "flixoolive",
+      "title": "Flixoolive",
+      "category": "Social commerce",
+      "kind": "production",
+      "role": "Developer",
+      "headline": "From a live conversation to a completed purchase.",
+      "summary": "A social commerce platform combining product discovery, live-stream shopping, real-time bargaining, payments and merchant fulfilment.",
+      "stack": [
+        "Ruby on Rails",
+        "WebSockets",
+        "Redis",
+        "ActiveAdmin",
+        "RSpec",
+        "Sendbird",
+        "Agora",
+        "Shiprocket",
+        "Cashfree"
+      ],
+      "highlights": [
+        "Live-stream purchases and customer-specific negotiated prices",
+        "Catalog, inventory, orders, fulfilment and merchant payouts"
+      ],
+      "context": "Flixoolive combines stories, shorts and posts with buying and selling. Vendors can showcase products during a live stream while customers interact and purchase. The engineering work connects these social interactions to catalog, inventory, order and payment workflows.",
+      "ownership": "I contributed as a developer across product and inventory modules, customer and vendor communication, live shopping, bargaining, subscriptions and commerce integrations.",
+      "details": [
+        [
+          "Catalog and inventory workflows",
+          "I built categories, subcategories, variants, listings and inventory management for buying and selling workflows. These modules support the products offered through the platform."
+        ],
+        [
+          "Conversations and live shopping",
+          "I integrated Sendbird chat for customer and vendor conversations and Agora for live streaming. Vendors could demonstrate products while customers purchased directly during the stream."
+        ],
+        [
+          "Real-time bargaining",
+          "I implemented bargaining where the agreed price is locked for that customer’s subsequent purchase. This connected a real-time interaction with the price used in the buying workflow."
+        ],
+        [
+          "Orders, delivery and payments",
+          "I implemented order management with Shiprocket fulfilment and Cashfree payment and automated merchant payout integrations. I also worked on subscriptions."
+        ]
+      ],
+      "outcome": "Contributed connected social-commerce capabilities spanning discovery, conversation, live selling and order fulfilment. The work involved coordinating real-time interactions with transactional commerce workflows.",
+      "workflow": [
+        [
+          "Discover",
+          "Catalog, variants, stories and live streams"
+        ],
+        [
+          "Agree & buy",
+          "Chat, bargaining and in-stream purchases"
+        ],
+        [
+          "Fulfil",
+          "Orders, delivery, payments and payouts"
+        ]
+      ],
+      "link": null,
+      "linkLabel": null
+    },
+    {
+      "slug": "onebrain",
+      "title": "OneBrain",
+      "category": "Applied AI & leadership",
+      "kind": "ai",
+      "role": "Team lead · Overcortex",
+      "headline": "Questions across sources. Answers with a trace.",
+      "summary": "An AI assistant connecting databases, spreadsheets and CRM sources through entity matching and traceable answers, developed for a team hackathon.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "AI APIs"
+      ],
+      "highlights": [
+        "Cross-source entity resolution and traceable answers",
+        "PRD, architecture decisions, team coordination and deployment"
+      ],
+      "context": "Business questions often span more than one source. OneBrain connects databases, spreadsheets and CRM data—for example, to identify CRM leads who are already customers in a database. The core challenge is resolving entities across sources and keeping answers traceable.",
+      "ownership": "I led team Overcortex during the Shriffle Tech Challenge 2026. I defined the product requirements and technical direction, coordinated delivery in Jira, reviewed contributions and led integration and deployment.",
+      "details": [
+        [
+          "Defining cross-source behaviour",
+          "I wrote the PRD, domain glossary and architecture decision records for cross-source questions, entity matching, traceable answers and read-only source access. These gave the team a shared basis for implementation decisions."
+        ],
+        [
+          "Connecting the API and interface",
+          "The stack combined FastAPI with a React/TypeScript interface. Frontend types were generated from the OpenAPI specification to connect interface development with the API contract."
+        ],
+        [
+          "Guiding implementation",
+          "I created development skills covering architecture, code review, testing, frontend standards and AI cost controls. I assigned work through Jira and reviewed team contributions."
+        ],
+        [
+          "Coordinating integration and release",
+          "I established CI checks and automated PR linking and Jira transitions into review and completion. I led deployment on Oracle Cloud with a hosted React frontend, Neon PostgreSQL and Upstash Redis."
+        ]
+      ],
+      "outcome": "The team delivered a hackathon AI assistant with cross-source matching and traceable answers. My contribution combined technical direction, implementation standards, team coordination and deployment.",
+      "workflow": [
+        [
+          "Connect",
+          "Databases, spreadsheets and CRM sources"
+        ],
+        [
+          "Resolve",
+          "Entity matching and source unification"
+        ],
+        [
+          "Answer",
+          "Cross-source questions with traceability"
+        ]
+      ],
+      "link": null,
+      "linkLabel": null
+    },
+    {
+      "slug": "ship-brief",
+      "title": "Ship Brief & Sanity Testing",
+      "category": "Developer tooling",
+      "kind": "tooling",
+      "role": "Creator",
+      "headline": "A clearer handoff from pull request to release review.",
+      "summary": "Composable Claude Code skills that turn pull requests into review briefs, evidence-backed risks, actionable QA steps and release-readiness reports.",
+      "stack": [
+        "Claude Code",
+        "Agent Skills",
+        "Git",
+        "GitHub CLI",
+        "PR analysis",
+        "QA workflows"
+      ],
+      "highlights": [
+        "Five composable skills for PR review and documentation",
+        "Critical-journey checks and structured QA issue reports"
+      ],
+      "context": "A pull request needs useful context for developers, reviewers and QA testers. Ship Brief and Sanity Testing were created for an AI workflow hackathon to organise that handoff, with findings tied to evidence and test steps that a reviewer can act on.",
+      "ownership": "I designed the skill system, its orchestration and its review and QA outputs. The work focused on reusable workflows that can be invoked as slash commands in Rails repositories.",
+      "details": [
+        [
+          "Five composable review skills",
+          "Ship Brief combines diff-summarizer, risk-flagger, manual-test-checklist, setup-and-readme-doc and a ship-brief orchestrator. Each handles a distinct part of turning a PR into a structured review brief."
+        ],
+        [
+          "Evidence-backed risks and practical checks",
+          "I required risk findings to include evidence and manual checks to describe actionable steps. Outputs are adapted for developers, reviewers and non-technical QA testers."
+        ],
+        [
+          "Sanity checks around changed behaviour",
+          "I built skills for critical journeys, changed-area checks and release-readiness reports. Structured issue logs distinguish priority and severity."
+        ],
+        [
+          "Reporting the limits of an audit",
+          "I defined browser-first URL auditing with an HTTP fallback. When only limited evidence is available, the workflow reports that limitation instead of declaring the application ready for QA."
+        ]
+      ],
+      "outcome": "A reusable collection of review and QA skills, designed to make PR context, release risks and manual checks easier to communicate across development and testing.",
+      "workflow": [
+        [
+          "Review",
+          "Diff summary and evidence-backed risks"
+        ],
+        [
+          "Check",
+          "Manual test steps and critical journeys"
+        ],
+        [
+          "Handoff",
+          "Documentation and readiness report"
+        ]
+      ],
+      "link": null,
+      "linkLabel": null
+    },
+    {
+      "slug": "restaurant-offers",
+      "title": "Restaurant Offers Platform",
+      "category": "Offers & subscriptions",
+      "kind": "production",
+      "role": "Developer",
+      "headline": "Merchant offers, subscriptions and restaurant discovery.",
+      "summary": "A restaurant offers application with coupons, merchant administration, Stripe payments, scheduled renewals and location-based discovery.",
+      "stack": [
+        "Ruby on Rails",
+        "Stripe",
+        "SendGrid",
+        "Sidekiq",
+        "Geolocation APIs",
+        "Translation APIs"
+      ],
+      "highlights": [
+        "Merchant offers, coupons and subscription renewals",
+        "Payments, promotional email and location-based discovery"
+      ],
+      "context": "The application lets restaurant merchants manage offers and coupons while users discover discounts and promotions. My work connected these features with payments, subscription workflows, communications and administration.",
+      "ownership": "I developed and enhanced features across merchant tools, payment and email integrations, scheduled jobs, location search and account management.",
+      "details": [
+        [
+          "Merchant administration",
+          "I built administration features for managing offers, coupons and restaurant details. These supported the content merchants made available to users."
+        ],
+        [
+          "Payments and scheduled renewals",
+          "I integrated Stripe payment processing and set up Sidekiq cron jobs for subscription renewals. This brought payment and recurring subscription work into the application workflow."
+        ],
+        [
+          "Promotional communications",
+          "I implemented bulk email functionality using SendGrid for promotional offers and updates."
+        ],
+        [
+          "Location, language and account support",
+          "I integrated restaurant discovery by city name, latitude and longitude, alongside translation services for multilingual support. I also developed account restoration following deletion."
+        ]
+      ],
+      "outcome": "Delivered merchant-management and integration work across offers, payments, communications and restaurant discovery, bringing several third-party services into the application.",
+      "workflow": [
+        [
+          "Manage",
+          "Restaurant details, offers and coupons"
+        ],
+        [
+          "Discover",
+          "Location search and multilingual support"
+        ],
+        [
+          "Subscribe",
+          "Payments, renewals and communications"
+        ]
+      ],
+      "link": null,
+      "linkLabel": null
+    },
+    {
+      "slug": "ai-model-evaluation",
+      "title": "AI Model Evaluation",
+      "category": "Professional practice",
+      "kind": "evaluation",
+      "role": "Human feedback contributor · Turing contract",
+      "headline": "Evaluating how coding agents work through real tasks.",
+      "summary": "Professional AI evaluation work covering coding agents, failing-test diagnosis, multi-step tool use, prompt design and structured feedback.",
+      "stack": [
+        "Claude Code",
+        "MCP connectors",
+        "Python",
+        "JavaScript",
+        "Ruby",
+        "Prompt engineering"
+      ],
+      "highlights": [
+        "200+ model evaluations across software and agent tasks",
+        "Failure diagnosis, requirement adherence and reward-hacking detection"
+      ],
+      "context": "Coding and tool-using agents need to be evaluated across the steps they take, not only their final response. Through a professional contract with Turing, I worked on tasks testing correctness, requirement adherence and consistency across multi-step software and agent workflows.",
+      "ownership": "I designed and ran over 200 model evaluations, providing reviews, corrections and feedback. My work covered coding tasks, repository-aware workflows, connector use, prompt design and structured comparison of model responses.",
+      "details": [
+        [
+          "Reviewing multi-step implementation",
+          "I guided models through building projects and reviewed each stage for correctness, adherence to requirements and consistency with earlier decisions. These tasks examined memory and architectural understanding across a development workflow."
+        ],
+        [
+          "Diagnosing failures and evaluating fixes",
+          "I evaluated failing-test diagnosis, proposed changes and whether those changes resolved the original failure. Claude Code tasks involved repository context, iterative implementation, debugging and testing."
+        ],
+        [
+          "Detecting reward hacking",
+          "I reviewed PR-completion tasks for reward hacking, examining whether a model addressed the intended problem rather than merely satisfying an evaluation signal."
+        ],
+        [
+          "Tool-using agent tasks",
+          "I worked on MCP-connected tasks involving services such as Slack, Gmail and Calendar, together with database access. I also built Agent Completion tasks spanning multiple tool integrations."
+        ],
+        [
+          "Prompts and structured feedback",
+          "I wrote complex system prompts with conditional logic and evaluation taxonomies. I compared model responses on Django and Python library tasks using a structured rating framework."
+        ]
+      ],
+      "outcome": "Produced structured evaluations, corrections and feedback across coding and agentic tasks. This professional practice informs how I approach AI applications, particularly evidence, review and checks around model behaviour.",
+      "workflow": [
+        [
+          "Set the task",
+          "Requirements, prompts and evaluation criteria"
+        ],
+        [
+          "Observe",
+          "Implementation, tests and tool use"
+        ],
+        [
+          "Evaluate",
+          "Correctness, adherence and structured feedback"
+        ]
+      ],
+      "link": null,
+      "linkLabel": null
+    }
+  ],
+  "additional_work": [
+    {
+      "title": "Drilling & Blasting Visualisation",
+      "summary": "Developed fragmentation charts to visualise drill-hole and blast details, supporting data analysis of drilling and blasting operations.",
+      "role": "Chart development"
+    }
+  ]
+}

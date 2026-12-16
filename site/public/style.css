@@ -190,7 +190,7 @@ p {
 
 .text-link:hover,
 .quiet-link:hover {
-  opacity: 75%;
+  opacity: 0.75;
 }
 
 .sr-only {
@@ -540,7 +540,7 @@ nav a:hover {
 .art-bottom > span {
   font-family: var(--sans);
   letter-spacing: 0;
-  opacity: 70%;
+  opacity: 0.7;
 }
 
 .erp-art {
@@ -726,6 +726,7 @@ nav a:hover {
 
 .opensource-section {
   background: rgb(29 35 45);
+
   --text: rgb(241 240 233);
   --muted: rgb(177 186 199);
   --accent: rgb(164 185 255);
@@ -825,7 +826,7 @@ nav a:hover {
   padding-block: 110px 90px;
 }
 
-.page-heading > :where(p):not(.eyebrow) {
+.page-heading > .body-copy {
   max-width: 600px;
   color: var(--muted);
   font-size: 19px;
@@ -907,7 +908,7 @@ nav a:hover {
   align-items: center;
 }
 
-.about-intro :where(p):not(.eyebrow) {
+.about-intro .body-copy {
   font-size: 18px;
   color: var(--muted);
   max-width: 570px;
@@ -965,7 +966,7 @@ nav a:hover {
   margin-bottom: 18px;
 }
 
-.timeline :where(p):not(.eyebrow) {
+.timeline .body-copy {
   color: var(--muted);
   font-size: 16px;
 }
@@ -1253,6 +1254,7 @@ nav a:hover {
   font-size: 14px;
   color: var(--accent);
 }
+
 @media (width >= 1500px) {
   .hero {
     min-height: 850px;
@@ -1262,6 +1264,7 @@ nav a:hover {
     font-size: 88px;
   }
 }
+
 @media (width <= 1100px) {
   .wrap {
     width: calc(100% - 72px);
@@ -1332,6 +1335,7 @@ nav a:hover {
     flex-basis: 100%;
   }
 }
+
 @media (width <= 760px) {
   .wrap {
     width: calc(100% - 40px);
@@ -1534,7 +1538,7 @@ nav a:hover {
     font-size: clamp(2.8rem, 9vw, 4rem);
   }
 
-  .page-heading > :where(p):not(.eyebrow) {
+  .page-heading > .body-copy {
     font-size: 17px;
   }
 
@@ -1720,6 +1724,7 @@ nav a:hover {
     font-size: 32px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1746,6 +1751,7 @@ nav a:hover {
 .hero {
   grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
 }
+
 @media (width <= 760px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -1782,6 +1788,7 @@ nav a:hover {
   mix-blend-mode: normal;
   border-radius: 0;
 }
+
 @media (width <= 760px) {
   .portrait-stage {
     width: min(440px, 100%);
@@ -1915,7 +1922,7 @@ nav a:hover {
   color: var(--accent);
 }
 
-.work-directory :where(p):not(.eyebrow) {
+.work-directory .body-copy {
   color: var(--muted);
   font-size: 16px;
   max-width: 510px;
@@ -2083,6 +2090,7 @@ nav a:hover {
   color: var(--muted);
   line-height: 1.85;
 }
+
 @media (width <= 1000px) {
   .project-catalogue-grid,
   .work-directory {
@@ -2105,6 +2113,7 @@ nav a:hover {
     gap: 35px;
   }
 }
+
 @media (width <= 760px) {
   .project-catalogue-grid,
   .work-directory {

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portfolio.local/content.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "email",
+    "github",
+    "linkedin",
+    "projects",
+    "additional_work"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "email": {
+      "type": "string",
+      "pattern": "^[^\\s@<>\"]+@[^\\s@<>\"]+\\.[^\\s@<>\"]+$",
+      "maxLength": 254
+    },
+    "github": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 2000
+    },
+    "linkedin": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 2000
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "category",
+          "role",
+          "headline",
+          "summary",
+          "context",
+          "ownership",
+          "outcome",
+          "slug",
+          "kind",
+          "stack",
+          "highlights",
+          "details",
+          "link",
+          "linkLabel"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "context": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "ownership": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "outcome": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "kind": {
+            "enum": [
+              "production",
+              "ai",
+              "opensource",
+              "tooling",
+              "evaluation"
+            ]
+          },
+          "stack": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "minItems": 1,
+            "maxItems": 30
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 5000
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://[^\\s]+$",
+                "maxLength": 2000
+              },
+              {
+                "const": ""
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "linkLabel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
+          },
+          "workflow": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 5000
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        }
+      },
+      "maxItems": 100
+    },
+    "additional_work": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "role",
+          "summary"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          }
+        }
+      }
+    }
+  }
+}

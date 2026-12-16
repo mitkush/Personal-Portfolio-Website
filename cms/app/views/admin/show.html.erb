@@ -1,0 +1,33 @@
+<h1>Portfolio content</h1>
+<section>
+  <h2>Publish</h2>
+  <p>Last published <%= @document.published_at.utc.strftime("%-d %B %Y at %H:%M UTC") %>.</p>
+  <p><%= @document.draft == @document.published ? "All draft changes are published." : "You have unpublished changes." %> The public site picks up the published snapshot on rebuild.</p>
+  <%= button_to "Publish draft", publish_path, params: {version: @document.lock_version}, disabled: @document.draft == @document.published %>
+</section>
+<section>
+  <h2>Work</h2>
+  <p><%= link_to "Add a project", new_project_path %></p>
+  <ol>
+    <% @document.draft.fetch("projects").each do |project| %>
+      <li><%= link_to project.fetch("title"), edit_project_path(slug: project.fetch("slug")) %>
+        <small><%= project.fetch("category") %></small>
+      </li>
+    <% end %>
+  </ol>
+</section>
+<section>
+  <h2>Profile and additional work</h2>
+  <%= form_with url: save_profile_path, method: :patch do |form| %>
+    <%= form.hidden_field :version, value: @document.lock_version %>
+    <%= fields_for :profile do |profile| %>
+      <% {"name" => "Display name", "email" => "Contact email", "github" => "GitHub URL", "linkedin" => "LinkedIn URL"}.each do |key, label| %>
+        <%= profile.label key, label %>
+        <%= profile.text_field key, value: @document.draft[key], required: true %>
+      <% end %>
+      <%= profile.label :additional_work, "Additional work (JSON)" %>
+      <%= profile.text_area :additional_work, value: JSON.pretty_generate(@document.draft["additional_work"]), rows: 10, required: true %>
+    <% end %>
+    <%= form.submit "Save profile draft" %>
+  <% end %>
+</section>

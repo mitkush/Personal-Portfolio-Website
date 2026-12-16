@@ -4,3 +4,7 @@ site/dist/
 .env.*
 !.env.example
 .DS_Store
+cms/storage/
+cms/tmp/
+cms/log/
+cms/.bundle/

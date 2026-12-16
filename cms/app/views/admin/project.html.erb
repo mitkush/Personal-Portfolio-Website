@@ -1,0 +1,40 @@
+<p><%= link_to "Back to portfolio content", admin_path %></p>
+<h1><%= @original_slug ? "Edit project" : "Add project" %></h1>
+<%= form_with url: save_project_path do |form| %>
+  <%= form.hidden_field :version, value: @document.lock_version %>
+  <%= form.hidden_field :original_slug, value: @original_slug %>
+  <%= form.label :position, "Position in work list" %>
+  <%= form.number_field :position, min: 1, max: @document.draft.fetch("projects").length + (@original_slug ? 0 : 1), value: @position, required: true %>
+  <%= fields_for :project do |project| %>
+    <% {"title" => "Title", "slug" => "URL slug", "category" => "Category label", "role" => "Your role", "headline" => "Headline"}.each do |key, label| %>
+      <%= project.label key, label %>
+      <%= project.text_field key, value: @project[key], required: true, readonly: key == "slug" && @original_slug.present? %>
+    <% end %>
+    <%= project.label :kind, "Work filter" %>
+    <%= select_tag "project[kind]", options_for_select([["Web applications","production"],["Applied AI","ai"],["Open source","opensource"],["Developer tools","tooling"],["AI evaluation","evaluation"]], @project["kind"]) %>
+    <% {"summary" => "Summary", "context" => "Context", "ownership" => "Contribution", "outcome" => "Outcome"}.each do |key, label| %>
+      <%= project.label key, label %>
+      <%= project.text_area key, value: @project[key], rows: 4, required: true %>
+    <% end %>
+    <% {"stack" => "Stack (one item per line)", "highlights" => "Highlights (one item per line)"}.each do |key, label| %>
+      <%= project.label key, label %>
+      <%= project.text_area key, value: Array(@project[key]).join("\n"), rows: 4, required: true %>
+    <% end %>
+    <%= project.label :details, "Technical sections (JSON title and description pairs)" %>
+    <%= project.text_area :details, value: @form_input&.[](:details) || JSON.pretty_generate(@project.fetch("details", [["",""]])), rows: 10, required: true %>
+    <%= project.label :workflow, "Workflow outline (optional JSON title and description pairs)" %>
+    <%= project.text_area :workflow, value: @form_input&.[](:workflow) || (@project["workflow"] && JSON.pretty_generate(@project["workflow"])), rows: 6 %>
+    <%= project.label :link, "External URL (optional)" %>
+    <%= project.url_field :link, value: @project["link"] %>
+    <%= project.label :linkLabel, "External link label" %>
+    <%= project.text_field :linkLabel, value: @project["linkLabel"] %>
+  <% end %>
+  <%= form.submit "Save project draft" %>
+<% end %>
+<% if @original_slug %>
+  <details>
+    <summary>Remove this project</summary>
+    <p>The published page stays online until you publish and rebuild.</p>
+    <%= button_to "Remove from draft", remove_project_path(slug: @original_slug), method: :delete, params: {version: @document.lock_version} %>
+  </details>
+<% end %>

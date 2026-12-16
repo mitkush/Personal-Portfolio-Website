@@ -4,7 +4,7 @@ The new portfolio lives in `site/`. The original 2022 website remains in the rep
 
 ## Run locally
 
-Requires Node.js 22 or newer. There are no frontend npm dependencies.
+Requires Node.js 22 or newer. There are no frontend npm dependencies. The optional local preview command uses Python 3.
 
 ```sh
 npm --prefix site run build

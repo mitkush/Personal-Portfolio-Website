@@ -65,7 +65,7 @@ class AdminController < ApplicationController
   def publish
     verify_version!
     @document.publish!
-    notice = if NetlifyBuild.configured?
+    notice = if SiteRebuild.configured?
       "Published snapshot updated. #{request_public_build}"
     else
       "Published snapshot updated. Rebuild the public site to apply it."
@@ -74,7 +74,7 @@ class AdminController < ApplicationController
   end
 
   def rebuild
-    return head :not_found unless NetlifyBuild.configured?
+    return head :not_found unless SiteRebuild.configured?
 
     redirect_to admin_path, notice: request_public_build, status: :see_other
   end
@@ -86,10 +86,10 @@ class AdminController < ApplicationController
   private
 
   def request_public_build
-    NetlifyBuild.request!
-    "Netlify accepted the rebuild request. Check the deploy status before sharing the changes."
-  rescue NetlifyBuild::Failed
-    "The published snapshot is saved. The rebuild request could not be confirmed. Check Netlify, then request another build if needed."
+    SiteRebuild.request!
+    "The hosting provider accepted the rebuild request. Check the deploy status before sharing the changes."
+  rescue SiteRebuild::Failed
+    "The published snapshot is saved. The rebuild request could not be confirmed. Check the hosting dashboard, then request another build if needed."
   end
 
   def projects

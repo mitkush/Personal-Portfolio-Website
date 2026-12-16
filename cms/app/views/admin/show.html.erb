@@ -4,7 +4,7 @@
   <p>Last published <%= @document.published_at.utc.strftime("%-d %B %Y at %H:%M UTC") %>.</p>
   <p><%= @document.draft == @document.published ? "All draft changes are published." : "You have unpublished changes." %> The public site picks up the published snapshot on rebuild.</p>
   <%= button_to "Publish draft", publish_path, params: {version: @document.lock_version}, disabled: @document.draft == @document.published %>
-  <% if NetlifyBuild.configured? %>
+  <% if SiteRebuild.configured? %>
     <%= button_to "Rebuild public site", rebuild_path %>
   <% end %>
 </section>

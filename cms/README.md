@@ -33,9 +33,10 @@ The CMS needs a Ruby service and a persistent PostgreSQL database. Keep `cms/`, 
 ## Connect the public site to publishing
 
 1. Deploy the CMS first. Verify `/admin` and confirm `/api/portfolio` returns the seeded published data over HTTPS.
-2. In Netlify, link the portfolio repository and select `main` as the production branch. Keep the base directory at the repository root. The checked-in `netlify.toml` supplies the build command and output directory.
-3. Set `PORTFOLIO_CONTENT_URL` in the Netlify build environment for production only, for example `https://your-cms.example.com/api/portfolio`. Start a production build to verify the CMS connection before enabling the hook. If the source is unavailable or invalid, the build fails.
-4. Create a Netlify build hook for `main` and set its exact URL as the CMS runtime secret `NETLIFY_BUILD_HOOK_URL`. Treat the hook URL like a password.
-5. Publish one small update and verify the finished deploy at the public URL. The CMS reports when Netlify accepts the request. If the request fails, the snapshot stays published. Check Netlify before using **Rebuild public site** to retry.
+2. Create a new [Cloudflare Pages project](https://developers.cloudflare.com/pages/get-started/git-integration/) or [Render Static Site](https://render.com/docs/static-sites) from this repository. Choose `main` as the production branch and leave the project root at the repository root. Set the build command to `npm --prefix site ci --omit=dev && npm --prefix site run build && npm --prefix site run check` and the output directory to `site/dist`. Use Node.js 22 or newer.
+3. Set `PORTFOLIO_CONTENT_URL` in the public site's production build environment, for example `https://your-cms.example.com/api/portfolio`. Start a build to verify the CMS connection. An unavailable or invalid configured snapshot causes the build to fail.
+4. Create a deploy hook for the **new public site** through [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/deploy-hooks/) or [Render](https://render.com/docs/deploy-hooks). In Cloudflare, select `main` for the hook. Copy the exact URL to the CMS runtime secret `PUBLIC_SITE_DEPLOY_HOOK_URL`. The URL can trigger deployments and should be treated like a password.
+5. Publish a small update and verify it at the new host's default URL when the build finishes. If the dashboard cannot confirm a deploy request, the snapshot stays published. Check the hosting dashboard before using **Rebuild public site** to retry.
+6. Connect the custom domain after verifying the new deployment and HTTPS. The old project does not need any configuration change.
 
 Media and fixed page copy still live in the source repository. The CMS host and database need to be provisioned separately.

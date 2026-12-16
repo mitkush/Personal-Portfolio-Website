@@ -13,7 +13,7 @@ class PublishingTest < ActionDispatch::IntegrationTest
 
   teardown do
     ENV.delete("ADMIN_PASSWORD_DIGEST")
-    ENV.delete("NETLIFY_BUILD_HOOK_URL")
+    ENV.delete("PUBLIC_SITE_DEPLOY_HOOK_URL")
   end
 
   test "the owner can edit work and publish it separately from the draft" do
@@ -63,7 +63,7 @@ class PublishingTest < ActionDispatch::IntegrationTest
   end
 
   test "a failed rebuild request preserves the published snapshot" do
-    ENV["NETLIFY_BUILD_HOOK_URL"] = "https://invalid.example/build_hooks/test"
+    ENV["PUBLIC_SITE_DEPLOY_HOOK_URL"] = "https://invalid.example/build_hooks/test"
     @document.update!(draft: @document.draft.merge("name" => "Changed display name"))
     get "/sign-in"
     post "/sign-in", params: {password: @password, authenticity_token: token("/sign-in")}

@@ -4,9 +4,10 @@ The new portfolio lives in `site/`. The original 2022 website remains in the rep
 
 ## Run locally
 
-Requires Node.js 22 or newer. There are no frontend npm dependencies. The optional local preview command uses Python 3.
+Requires Node.js 22 or newer. The optional local preview command uses Python 3.
 
 ```sh
+npm --prefix site ci
 npm --prefix site run build
 npm --prefix site run check
 npm --prefix site run preview
@@ -28,7 +29,7 @@ The approved portrait is preserved with its natural transparent painted edges. D
 
 ## Hosting
 
-Netlify uses `netlify.toml`; other static hosts should run `npm --prefix site run build` and serve `site/dist/`, supporting directory indexes and `404.html`. No production domain is hard-coded. Connect the owned domain in the chosen host after reviewing the deployment. Opening this PR does not change the current Netlify production site.
+Netlify uses `netlify.toml`; other static hosts should run `npm --prefix site ci && npm --prefix site run build` and serve `site/dist/`, supporting directory indexes and `404.html`. No production domain is hard-coded. Connect the owned domain in the chosen host after reviewing the deployment. Opening this PR does not change the current Netlify production site.
 
 GitHub Actions builds and checks all internal links, asset references, fragment targets, page landmarks and descriptions, and retains a downloadable site artifact. Never put credentials, private client material or raw source resumes in this repository. The current résumé PDF is intentionally excluded at the owner’s request. The original 2022 résumé already tracked in this repository is left untouched and is not linked from the new site.
 

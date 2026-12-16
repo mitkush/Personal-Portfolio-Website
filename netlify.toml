@@ -1,5 +1,5 @@
 [build]
-  command = "npm --prefix site run build && npm --prefix site run check"
+  command = "npm --prefix site ci --omit=dev && npm --prefix site run build && npm --prefix site run check"
   publish = "site/dist"
 [build.environment]
   NODE_VERSION = "22"

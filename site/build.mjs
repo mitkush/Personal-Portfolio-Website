@@ -1,13 +1,14 @@
+import esc from "escape-html";
 import data from "./content.json" with { type: "json" };
 import fs from "node:fs";
 const slugs = data.projects.map(({ slug }) => slug);
-const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const validSlugPart = /^[a-z0-9]+$/;
 if (
   new Set(slugs).size !== slugs.length ||
   slugs.some(
     (slug) =>
       typeof slug !== "string" ||
-      !validSlug.test(slug) ||
+      !slug.split("-").every((part) => validSlugPart.test(part)) ||
       slug.length > 80 ||
       slug === "shriffle-erp",
   )
@@ -19,13 +20,6 @@ if (
 
 fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
-const esc = (value) =>
-  String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 const a = (url, label, cls = "") =>
   `<a class="${cls}" href="${esc(url)}">${label}</a>`;
 const tag = (txt) => `<span>${esc(txt)}</span>`;

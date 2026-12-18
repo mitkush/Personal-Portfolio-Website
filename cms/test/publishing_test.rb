@@ -13,6 +13,7 @@ class PublishingTest < ActionDispatch::IntegrationTest
 
   teardown do
     ENV.delete("ADMIN_PASSWORD_DIGEST")
+    ENV.delete("PUBLIC_SITE_DEPLOY_HOOK_URL")
   end
 
   test "the owner can edit work and publish it separately from the draft" do
@@ -59,6 +60,23 @@ class PublishingTest < ActionDispatch::IntegrationTest
     assert_response :see_other
     refute_includes @document.reload.draft.fetch("projects").pluck("slug"), "test-story"
     assert_includes @document.published.fetch("projects").pluck("slug"), "test-story"
+  end
+
+  test "a failed rebuild request preserves the published snapshot" do
+    ENV["PUBLIC_SITE_DEPLOY_HOOK_URL"] = "https://invalid.example/build_hooks/test"
+    @document.update!(draft: @document.draft.merge("name" => "Changed display name"))
+    get "/sign-in"
+    post "/sign-in", params: {password: @password, authenticity_token: token("/sign-in")}
+    get "/admin"
+    post "/admin/publish", params: {
+      version: @document.lock_version,
+      authenticity_token: token("/admin/publish")
+    }
+    follow_redirect!
+    assert_select '[role="status"]', text: /rebuild request could not be confirmed/
+    assert_select 'form[action="/admin/rebuild"]'
+    get "/api/portfolio"
+    assert_equal "Changed display name", response.parsed_body.fetch("name")
   end
 
   private

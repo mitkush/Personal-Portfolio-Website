@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   delete "/admin/projects/:slug", to: "admin#remove_project", as: :remove_project
   patch "/admin/profile", to: "admin#save_profile", as: :save_profile
   post "/admin/publish", to: "admin#publish", as: :publish
+  post "/admin/rebuild", to: "admin#rebuild", as: :rebuild
   get "/api/portfolio", to: "admin#published"
   get "/up", to: "rails/health#show"
 end

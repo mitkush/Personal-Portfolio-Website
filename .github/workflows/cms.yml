@@ -22,3 +22,45 @@ jobs:
         env:
           RAILS_ENV: test
       - run: bin/rails test
+  production-smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cms
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: portfolio_production
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d portfolio_production"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      RAILS_ENV: production
+      TRUST_TLS_PROXY: '1'
+      SECRET_KEY_BASE_DUMMY: '1'
+      DATABASE_URL: postgresql://postgres@127.0.0.1:5432/portfolio_production
+      BUNDLE_WITHOUT: development:test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          working-directory: cms
+          bundler-cache: true
+      - name: Prepare production database and verify routes
+        run: |
+          bin/rails db:prepare
+          bundle exec puma -b tcp://127.0.0.1:3000 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:3000/up
+          redirect=$(curl --fail --silent --show-error -o /dev/null -w '%{redirect_url}' http://127.0.0.1:3000/admin)
+          [[ "$redirect" == */sign-in ]]
+          curl --fail --silent --show-error http://127.0.0.1:3000/api/portfolio |
+            ruby -rjson -e 'abort "Published snapshot missing" unless JSON.parse(STDIN.read).fetch("projects").any?'

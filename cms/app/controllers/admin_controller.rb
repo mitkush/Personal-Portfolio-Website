@@ -65,7 +65,18 @@ class AdminController < ApplicationController
   def publish
     verify_version!
     @document.publish!
-    redirect_to admin_path, notice: "Published snapshot updated. Rebuild the public site to apply it.", status: :see_other
+    notice = if SiteRebuild.configured?
+      "Published snapshot updated. #{request_public_build}"
+    else
+      "Published snapshot updated. Rebuild the public site to apply it."
+    end
+    redirect_to admin_path, notice: notice, status: :see_other
+  end
+
+  def rebuild
+    return head :not_found unless SiteRebuild.configured?
+
+    redirect_to admin_path, notice: request_public_build, status: :see_other
   end
 
   def published
@@ -73,6 +84,13 @@ class AdminController < ApplicationController
   end
 
   private
+
+  def request_public_build
+    SiteRebuild.request!
+    "The hosting provider accepted the rebuild request. Check the deploy status before sharing the changes."
+  rescue SiteRebuild::Failed
+    "The published snapshot is saved. The rebuild request could not be confirmed. Check the hosting dashboard, then request another build if needed."
+  end
 
   def projects
     @document.draft.fetch("projects")

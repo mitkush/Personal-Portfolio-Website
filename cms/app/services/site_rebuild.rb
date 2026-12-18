@@ -27,7 +27,7 @@ class SiteRebuild
   end
 
   def self.supported_hook?(uri)
-    return false unless uri.is_a?(URI::HTTPS) && uri.port == 443 && uri.userinfo.nil? && uri.fragment.nil?
+    return false unless secure_endpoint?(uri)
 
     case uri.host
     when "api.cloudflare.com"
@@ -38,5 +38,8 @@ class SiteRebuild
       false
     end
   end
-  private_class_method :supported_hook?
+  def self.secure_endpoint?(uri)
+    uri.is_a?(URI::HTTPS) && uri.port == 443 && uri.userinfo.nil? && uri.fragment.nil?
+  end
+  private_class_method :supported_hook?, :secure_endpoint?
 end

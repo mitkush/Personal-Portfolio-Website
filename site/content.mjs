@@ -1,4 +1,3 @@
-import fs from "node:fs/promises";
 import Ajv from "ajv/dist/2020.js";
 import schema from "../shared/content.schema.json" with { type: "json" };
 import seed from "./content.json" with { type: "json" };
@@ -37,9 +36,13 @@ async function downloadSnapshot(source) {
     throw new Error(`The portfolio snapshot request failed with HTTP ${response.status}.`);
   }
 
+  return readSnapshot(response.body);
+}
+
+async function readSnapshot(stream) {
   const chunks = [];
   let totalBytes = 0;
-  for await (const chunk of response.body) {
+  for await (const chunk of stream) {
     totalBytes += chunk.byteLength;
     if (totalBytes > maxSnapshotBytes) {
       throw new Error("The portfolio snapshot exceeds 16 MiB.");
@@ -50,12 +53,15 @@ async function downloadSnapshot(source) {
 }
 
 export async function loadContent() {
-  const file = process.env.PORTFOLIO_CONTENT_FILE;
+  const fromStdin = process.env.PORTFOLIO_CONTENT_STDIN === "1";
+  if (process.env.PORTFOLIO_CONTENT_FILE) {
+    throw new Error("Use PORTFOLIO_CONTENT_STDIN=1 and redirect the snapshot to standard input.");
+  }
   const url = process.env.PORTFOLIO_CONTENT_URL;
-  if (file && url) {
+  if (fromStdin && url) {
     throw new Error("Set only one portfolio content source.");
   }
   if (url) return validateContent(await downloadSnapshot(url));
-  if (file) return validateContent(JSON.parse(await fs.readFile(file, "utf8")));
+  if (fromStdin) return validateContent(await readSnapshot(process.stdin));
   return validateContent(seed);
 }

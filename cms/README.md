@@ -20,7 +20,7 @@ After publishing, run these commands from the repository root to build the new p
 ```sh
 curl --fail --silent --show-error http://127.0.0.1:3000/api/portfolio -o /tmp/published-portfolio.json
 npm --prefix site ci
-PORTFOLIO_CONTENT_FILE=/tmp/published-portfolio.json npm --prefix site run build
+PORTFOLIO_CONTENT_STDIN=1 npm --prefix site run build < /tmp/published-portfolio.json
 npm --prefix site run check
 ```
 
@@ -29,6 +29,16 @@ Use an HTTPS URL when fetching a snapshot from a hosted CMS. The website can bui
 ## Hosting
 
 The CMS needs a Ruby service and a persistent PostgreSQL database. Keep `cms/`, `shared/` and `site/content.json` in the deployment checkout. Set `RAILS_ENV=production`, `DATABASE_URL`, `SECRET_KEY_BASE` and `ADMIN_PASSWORD_DIGEST` as environment variables. From `cms/`, install the bundle, run `bin/rails db:prepare` on release, then start `bundle exec puma -p "$PORT"`. The platform must serve HTTPS. Use `TRUST_TLS_PROXY=1` only behind a trusted TLS termination proxy that prevents direct access to Puma. The database seed is idempotent and preserves existing edits. Run one CMS instance while sign-in throttling uses its in-memory cache.
+
+For a free Render web service, use the native Ruby runtime and leave the **Root Directory** blank so both the CMS and shared content are available. Configure the four production environment variables above and set `BUNDLE_WITHOUT=development:test` for both build and runtime. Set `TRUST_TLS_PROXY=1` when Render terminates HTTPS for the service.
+
+| Render setting | Value |
+| --- | --- |
+| Build command | `cd cms && bundle install` |
+| Start command | `cd cms && bundle exec rails db:prepare && exec bundle exec puma -b "tcp://0.0.0.0:$PORT"` |
+| Health check path | `/up` |
+
+Use a direct PostgreSQL connection for migrations. With Neon, use its direct connection string with TLS enabled, rather than the pooled endpoint. For a paid Render service, move `db:prepare` to the pre-deploy command and keep the start command focused on Puma.
 
 ## Connect the public site to publishing
 
